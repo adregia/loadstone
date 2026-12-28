@@ -1,0 +1,26 @@
+node_modules/
+.turbo/
+.fallow/
+*.tsbuildinfo
+
+# Expo
+.expo/
+dist/
+expo-env.d.ts
+.metro-health-check*
+
+# `expo prebuild` generates the native projects from app.json.
+/apps/app/android/
+/apps/app/ios/
+
+# Signing keys and local settings
+*.jks
+*.keystore
+*.key
+*.p8
+*.p12
+*.pem
+*.mobileprovision
+.env*.local
+
+.DS_Store

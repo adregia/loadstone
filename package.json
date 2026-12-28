@@ -1,0 +1,26 @@
+{
+    "name": "loadstone",
+    "private": true,
+    "license": "AGPL-3.0-only",
+    "type": "module",
+    "packageManager": "pnpm@11.29.1",
+    "engines": {
+        "node": ">=22.13"
+    },
+    "scripts": {
+        "typecheck": "turbo run typecheck",
+        "lint": "eslint --max-warnings 0 .",
+        "fallow": "fallow --skip-analyses health --fail-on-findings",
+        "test": "turbo run test",
+        "deps": "EXPO_OFFLINE=1 pnpm --filter @loadstone/app exec expo install --check",
+        "check": "pnpm typecheck && pnpm lint && pnpm fallow && pnpm test && pnpm deps"
+    },
+    "devDependencies": {
+        "eslint": "^9.39.5",
+        "eslint-config-expo": "~57.0.2",
+        "fallow": "^4.0.1",
+        "turbo": "^2.11.17",
+        "typescript": "catalog:",
+        "typescript-eslint": "^8.77.0"
+    }
+}

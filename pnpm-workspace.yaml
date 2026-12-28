@@ -1,0 +1,13 @@
+packages:
+    - apps/*
+    - packages/*
+
+autoInstallPeers: false
+
+catalog:
+    "@types/react": ~19.2.2
+    react: 19.2.3
+    react-native: 0.86.3
+    typescript: ~6.0.3
+    vite: ^8.4.6
+    vitest: ^5.1.2

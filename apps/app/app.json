@@ -1,0 +1,18 @@
+{
+    "expo": {
+        "name": "Loadstone",
+        "slug": "loadstone",
+        "version": "0.0.0",
+        "scheme": "loadstone",
+        "ios": {
+            "bundleIdentifier": "training.loadstone.app"
+        },
+        "android": {
+            "package": "training.loadstone.app"
+        },
+        "web": {
+            "output": "static"
+        },
+        "plugins": ["expo-router"]
+    }
+}

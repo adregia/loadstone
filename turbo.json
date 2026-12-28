@@ -1,0 +1,12 @@
+{
+    "$schema": "./node_modules/turbo/schema.json",
+    "globalDependencies": ["tsconfig.base.json"],
+    "tasks": {
+        "typecheck": {
+            "dependsOn": ["^typecheck"]
+        },
+        "test": {
+            "dependsOn": ["^test"]
+        }
+    }
+}

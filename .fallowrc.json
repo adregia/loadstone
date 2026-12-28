@@ -1,0 +1,6 @@
+{
+    "$schema": "./node_modules/fallow/schema.json",
+    "includeEntryExports": true,
+    // Expo links it into development builds by name, so no code imports it.
+    "ignoreDependencies": ["expo-dev-client"]
+}

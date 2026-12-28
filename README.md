@@ -1,0 +1,89 @@
+<h1 align="center">
+  <img src="docs/images/loadstone-icon.svg" alt="" width="96" height="96">
+</h1>
+
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/loadstone-wordmark-dark.svg">
+    <img src="docs/images/loadstone-wordmark-light.svg" alt="Loadstone" height="32">
+  </picture>
+</h1>
+
+<h3 align="center">An app for running, editing, and sharing training programs.</h3>
+
+<p align="center">For iOS, Android, and the Web. Programs are written in <a href="https://github.com/adregia/workload">Workload</a>.</p>
+
+<p align="center">
+  <a href="#layout">Layout</a> ·
+  <a href="#setup">Setup</a> ·
+  <a href="#checks">Checks</a> ·
+  <a href="#license">License</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/status-early-orange" alt="Status: early">
+  <a href="#license"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0"></a>
+  <img src="https://img.shields.io/badge/expo-SDK%2057-informational" alt="Expo SDK 57">
+  <img src="https://img.shields.io/badge/node-22.13%2B-informational" alt="Node.js 22.13 or later">
+</p>
+
+**Loadstone is an app for running, editing, sharing, and expressing training programs**
+written in the [Workload](https://github.com/adregia/workload) language. It will parse,
+show, edit, run, and log them on iOS, Android, and the Web.
+
+> **Status: early.** So far, this repository holds only the project setup.
+
+## Contribution
+
+### Layout
+
+| Path                 | Contents                                              |
+| -------------------- | ----------------------------------------------------- |
+| `apps/app`           | The Expo app; its screens are the routes in `src/app` |
+| `packages/workload`  | Parsing and resolving programs                        |
+| `packages/ui`        | Components shared by every screen                     |
+| `packages/record`    | The record of completed workouts                      |
+| `packages/exercises` | The exercises and equipment that programs can name    |
+
+### Setup
+
+You need Node.js 22.13 or later and pnpm on your `PATH`.
+[Corepack](https://github.com/nodejs/corepack) installs the version pinned in
+`package.json`:
+
+```sh
+corepack enable pnpm
+pnpm install
+```
+
+The app runs in a development build, not in Expo Go. From `apps/app`:
+
+```sh
+pnpm web      # in a browser
+pnpm android  # builds and installs the app; needs the Android SDK
+pnpm ios      # builds and installs the app; needs macOS and Xcode
+pnpm start    # serves a development build that's already installed
+```
+
+`eas.json` defines development builds on EAS: `development` for devices, and
+`development-simulator` for the iOS Simulator. They need an EAS project, which
+hasn't been created yet.
+
+### Checks
+
+`pnpm check` runs the same checks as CI:
+
+| Command          | Checks                                                       |
+| ---------------- | ------------------------------------------------------------ |
+| `pnpm typecheck` | Types, in every workspace                                    |
+| `pnpm lint`      | ESLint, with the strict rules that use type information      |
+| `pnpm fallow`    | Unused code and dependencies, duplication, and import cycles |
+| `pnpm test`      | Vitest, in every workspace                                   |
+| `pnpm deps`      | App dependencies, against the versions the Expo SDK supports |
+
+## License
+
+Copyright (C) 2026 Ahmed Dregia
+
+Loadstone is licensed under the GNU Affero General Public License, version 3 only
+([LICENSE](LICENSE)).
