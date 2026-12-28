@@ -2,6 +2,7 @@
     "expo": {
         "name": "Loadstone",
         "slug": "loadstone",
+        "owner": "adregias-team",
         "version": "0.0.0",
         "scheme": "loadstone",
         "ios": {
@@ -13,6 +14,11 @@
         "web": {
             "output": "static"
         },
-        "plugins": ["expo-router"]
+        "plugins": ["expo-router"],
+        "extra": {
+            "eas": {
+                "projectId": "4596cdf2-5d9a-4373-95ef-59ff613a673f"
+            }
+        }
     }
 }
