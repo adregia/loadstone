@@ -67,8 +67,13 @@ pnpm start    # serves a development build that's already installed
 ```
 
 `eas.json` defines development builds on EAS: `development` for devices, and
-`development-simulator` for the iOS Simulator. They need an EAS project, which
-hasn't been created yet.
+`development-simulator` for the iOS Simulator. To start one from `apps/app`, with
+access to the project on Expo:
+
+```sh
+npx eas-cli build --profile development --platform android
+npx eas-cli build --profile development-simulator --platform ios
+```
 
 ### Checks
 
