@@ -23,8 +23,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/status-early-orange" alt="Status: early">
   <a href="#license"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0"></a>
-  <img src="https://img.shields.io/badge/expo-SDK%2057-informational" alt="Expo SDK 57">
-  <img src="https://img.shields.io/badge/node-22.13%2B-informational" alt="Node.js 22.13 or later">
+  <img src="https://img.shields.io/badge/expo-SDK%2058-informational" alt="Expo SDK 58">
+  <img src="https://img.shields.io/badge/node-26%2B-informational" alt="Node.js 26 or later">
 </p>
 
 **Loadstone is an app for running, editing, sharing, and expressing training programs**
@@ -47,11 +47,12 @@ show, edit, run, and log them on iOS, Android, and the Web.
 
 ### Setup
 
-You need Node.js 22.13 or later and pnpm on your `PATH`.
+You need Node.js 26 or later and pnpm on your `PATH`.
 [Corepack](https://github.com/nodejs/corepack) installs the version pinned in
 `package.json`:
 
 ```sh
+npm install --global corepack
 corepack enable pnpm
 pnpm install
 ```
