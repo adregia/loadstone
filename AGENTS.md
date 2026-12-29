@@ -9,3 +9,6 @@
 - Don't stage or commit changes without the user's explicit consent.
 - Keep documentation and comments clear, natural, and precise. Use Oxford commas,
   and no em-dashes. Comment only on what the code can't show.
+- Use the `code` type styles only for Workload source and file names. Everything
+  else, including numbers, uses DM Sans. The style guide's `caption` and `overline`
+  labels are the one exception.

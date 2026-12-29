@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* These stay out of `@layer base`: Tailwind would drop `.dark:root` from the Web build. */
+:root {
+    --background: 250 250 250;
+    --foreground: 9 9 11;
+    --card: 255 255 255;
+    --surface-low: 244 244 245;
+    --control: 255 255 255;
+    --muted: 244 244 245;
+    --muted-foreground: 82 82 91;
+    --selected: 255 255 255;
+    --border: 228 228 231;
+    --ring: 113 113 122;
+    --primary: 24 24 27;
+    --primary-foreground: 250 250 250;
+    --teal: 15 118 110;
+    --teal-foreground: 255 255 255;
+    --teal-soft: 204 251 241;
+    --teal-soft-foreground: 17 94 89;
+    --coral: 194 65 12;
+    --coral-soft: 255 237 213;
+    --coral-soft-foreground: 154 52 18;
+    --success: 21 128 61;
+    --error: 220 38 38;
+    --shadow: rgb(15 23 42 / 0.04);
+}
+
+.dark:root {
+    --background: 9 9 11;
+    --foreground: 250 250 250;
+    --card: 17 17 19;
+    --surface-low: 24 24 27;
+    --control: 24 24 27;
+    --muted: 39 39 42;
+    --muted-foreground: 161 161 170;
+    --selected: 50 50 56;
+    --border: 39 39 42;
+    --ring: 113 113 122;
+    --primary: 250 250 250;
+    --primary-foreground: 9 9 11;
+    --teal: 45 212 191;
+    --teal-foreground: 9 9 11;
+    --teal-soft: 17 94 89;
+    --teal-soft-foreground: 204 251 241;
+    --coral: 251 146 60;
+    --coral-soft: 124 45 18;
+    --coral-soft-foreground: 255 237 213;
+    --success: 74 222 128;
+    --error: 248 113 113;
+    --shadow: rgb(0 0 0 / 0.25);
+}
+
+/* NativeWind can't parse a gradient, but it passes a quoted `-rn-` value to React Native as is. */
+@layer utilities {
+    .bg-brand {
+        background-image: linear-gradient(135deg, #ffb142 0%, #ff793f 55%, #f95738 100%);
+        -rn-background-image: "linear-gradient(135deg, #ffb142 0%, #ff793f 55%, #f95738 100%)";
+    }
+}

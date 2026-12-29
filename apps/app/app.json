@@ -5,6 +5,7 @@
         "owner": "adregias-team",
         "version": "0.0.0",
         "scheme": "loadstone",
+        "userInterfaceStyle": "automatic",
         "ios": {
             "bundleIdentifier": "training.loadstone.app"
         },

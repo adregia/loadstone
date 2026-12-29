@@ -1,18 +1,12 @@
-import { Title } from "@loadstone/ui";
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@loadstone/ui";
 
 export default function HomeScreen() {
     return (
-        <View style={styles.screen}>
-            <Title>Loadstone</Title>
+        <View className="flex-1 items-center justify-center bg-background">
+            <Text role="heading" className="text-brand-wordmark">
+                Loadstone
+            </Text>
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    screen: {
-        alignItems: "center",
-        flex: 1,
-        justifyContent: "center",
-    },
-});
