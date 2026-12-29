@@ -31,7 +31,8 @@
 written in the [Workload](https://github.com/adregia/workload) language. It will parse,
 show, edit, run, and log them on iOS, Android, and the Web.
 
-> **Status: early.** So far, this repository holds only the project setup.
+> **Status: early.** So far, this repository holds the project setup, the theme, and the
+> base components.
 
 ## Contribution
 
@@ -41,9 +42,9 @@ show, edit, run, and log them on iOS, Android, and the Web.
 | -------------------- | ----------------------------------------------------- |
 | `apps/app`           | The Expo app; its screens are the routes in `src/app` |
 | `packages/workload`  | Parsing and resolving programs                        |
-| `packages/ui`        | Components shared by every screen                     |
+| `packages/ui`        | The theme and the components shared by every screen   |
 | `packages/record`    | The record of completed workouts                      |
-| `packages/exercises` | The exercises and equipment that programs can name    |
+| `packages/exercises` | The exercises and equipment for programs              |
 
 ### Setup
 
@@ -66,6 +67,8 @@ pnpm ios      # builds and installs the app; needs macOS and Xcode
 pnpm start    # serves a development build that's already installed
 ```
 
+The `/style-guide` route currently reflects the theme and every component in light and dark.
+
 `eas.json` defines development builds on EAS: `development` for devices, and
 `development-simulator` for the iOS Simulator. To start one from `apps/app`, with
 access to the project on Expo:
@@ -79,13 +82,14 @@ npx eas-cli build --profile development-simulator --platform ios
 
 `pnpm check` runs the same checks as CI:
 
-| Command          | Checks                                                       |
-| ---------------- | ------------------------------------------------------------ |
-| `pnpm typecheck` | Types, in every workspace                                    |
-| `pnpm lint`      | ESLint, with the strict rules that use type information      |
-| `pnpm fallow`    | Unused code and dependencies, duplication, and import cycles |
-| `pnpm test`      | Vitest, in every workspace                                   |
-| `pnpm deps`      | App dependencies, against the versions the Expo SDK supports |
+| Command             | Checks                                                                        |
+| ------------------- | ----------------------------------------------------------------------------- |
+| `pnpm format:check` | Formatting with Prettier; `pnpm format` applies the fixes                     |
+| `pnpm typecheck`    | Types in every workspace                                                      |
+| `pnpm lint`         | ESLint with strict rules for types, React, Tailwind classes, and import order |
+| `pnpm fallow`       | Unused code and dependencies, duplication, and import cycles                  |
+| `pnpm test`         | Vitest in every workspace                                                     |
+| `pnpm deps`         | App dependencies against the versions the Expo SDK supports                   |
 
 ## License
 

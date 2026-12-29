@@ -1,4 +1,5 @@
 const { getDefaultConfig } = require("expo/metro-config");
+const { withNativeWind } = require("nativewind/metro");
 
 const treeShaking = process.env.EXPO_UNSTABLE_TREE_SHAKING;
 if (treeShaking && !["0", "false"].includes(treeShaking)) {
@@ -7,4 +8,8 @@ if (treeShaking && !["0", "false"].includes(treeShaking)) {
     );
 }
 
-module.exports = getDefaultConfig(__dirname);
+module.exports = withNativeWind(getDefaultConfig(__dirname), {
+    input: require.resolve("@loadstone/ui/theme.css"),
+    inlineRem: 16,
+    disableTypeScriptGeneration: true,
+});
