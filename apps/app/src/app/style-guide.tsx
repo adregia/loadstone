@@ -17,12 +17,15 @@ import {
     Button,
     Card,
     CardHeader,
+    Dialog,
     DropdownMenu,
     Frost,
     FrostBackdrop,
     Icon,
     IconButton,
     Input,
+    Popover,
+    RadioCards,
     SegmentedTabs,
     Sidebar,
     SidebarItem,
@@ -104,6 +107,7 @@ const swatches = [
     ["coral-soft-foreground", "bg-coral-soft-foreground"],
     ["success", "bg-success"],
     ["error", "bg-error"],
+    ["scrim", "bg-scrim"],
     ["brand", "bg-brand"],
 ] as const;
 
@@ -323,9 +327,20 @@ function Specimens() {
     );
 }
 
-const buttonVariants = ["primary", "teal", "outline", "ghost"] as const;
+const halves = [
+    { value: "on", label: "Available" },
+    { value: "off", label: "Disabled", disabled: true },
+] as const;
+
+const buttonVariants = ["primary", "teal", "outline", "destructive", "ghost"] as const;
+
+const cards = [
+    { value: "first", label: "First choice", description: "What it means" },
+    { value: "second", label: "Second choice", description: "What it means" },
+] as const;
 
 function States() {
+    const [card, setCard] = useState<(typeof cards)[number]["value"]>("first");
     return (
         <Section label="06 · Component states" title="Icons, Placeholders & Disabled">
             <Card className="gap-4">
@@ -334,6 +349,9 @@ function States() {
                         <Button variant={variant}>{variant}</Button>
                         <Button variant={variant} icon={variant === "teal" ? Plus : RefreshCw}>
                             With icon
+                        </Button>
+                        <Button collapsed variant={variant} icon={RefreshCw}>
+                            Collapsed
                         </Button>
                         <Button variant={variant} disabled>
                             Disabled
@@ -352,8 +370,53 @@ function States() {
                         />
                     </View>
                 </View>
+                <RadioCards
+                    aria-label="Radio cards"
+                    items={cards}
+                    value={card}
+                    onValueChange={setCard}
+                />
+                <View className="gap-3 md:flex-row">
+                    <View className="md:flex-1">
+                        <Input
+                            code
+                            multiline
+                            aria-label="Multiline input"
+                            defaultValue={"# Week 1\n## Day 1\nBack Squat / 3x5 @8 / 140kg"}
+                        />
+                    </View>
+                    <View className="md:flex-1">
+                        <SegmentedTabs
+                            aria-label="Tabs with one disabled"
+                            equalWidths
+                            items={halves}
+                            value="on"
+                            onValueChange={() => undefined}
+                        />
+                    </View>
+                </View>
             </Card>
         </Section>
+    );
+}
+
+function DialogSpecimen() {
+    const [open, setOpen] = useState(false);
+    return (
+        <Dialog
+            closeLabel="Close"
+            title="Dialog"
+            description="A panel that takes over the screen until it’s closed."
+            trigger={<Button variant="outline">Dialog</Button>}
+            open={open}
+            onOpenChange={setOpen}
+        >
+            <View className="border-t border-border px-5 py-3">
+                <Text className="text-body-sm">
+                    Any content goes here, and scrolls if it’s long.
+                </Text>
+            </View>
+        </Dialog>
     );
 }
 
@@ -376,7 +439,7 @@ function Shell() {
         },
     }));
     return (
-        <Section label="07 · App shell" title="Navigation, Menus & Brand Mark">
+        <Section label="07 · App shell" title="Navigation, Menus, Dialogs & Brand Mark">
             <View className="gap-4 md:flex-row">
                 <Card className="gap-3 md:flex-1">
                     <Caption>Sidebar</Caption>
@@ -416,12 +479,39 @@ function Shell() {
                         </View>
                     </View>
                     <View className="gap-2">
+                        <Caption>Popover & Dialog</Caption>
+                        <View className="flex-row items-center gap-3">
+                            <Popover
+                                aria-label="Show the popover"
+                                panelLabel="Popover specimen"
+                                trigger={<Text className="text-label">Popover</Text>}
+                            >
+                                {(close) => (
+                                    <View className="gap-3 p-4">
+                                        <Text className="text-body-sm">
+                                            A panel of any content beside its trigger.
+                                        </Text>
+                                        <Button variant="outline" onPress={close}>
+                                            Close
+                                        </Button>
+                                    </View>
+                                )}
+                            </Popover>
+                            <DialogSpecimen />
+                        </View>
+                    </View>
+                    <View className="gap-2">
                         <Caption>Brand Mark & Icon Buttons</Caption>
                         <View className="flex-row items-center gap-3">
                             <BrandMark />
                             <BrandMark className="size-8" />
                             <IconButton aria-label="Refresh" icon={RefreshCw} />
-                            <IconButton aria-label="Add" icon={Plus} size="sm" />
+                            <IconButton aria-label="Add" icon={Plus} variant="sm" />
+                            <IconButton
+                                aria-label="Refresh quietly"
+                                icon={RefreshCw}
+                                variant="ghost"
+                            />
                         </View>
                     </View>
                     <View className="gap-2">

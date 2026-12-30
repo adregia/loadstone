@@ -1,14 +1,24 @@
 import { TabList, Tabs, TabTrigger } from "expo-router/ui";
 import { View } from "react-native";
 import { FrostBackdrop, SegmentedTabs } from "@loadstone/ui";
+import { NoPrograms } from "../../../programs/components/no-programs";
+import { ProgramGate } from "../../../programs/components/program-gate";
+import type { Program } from "../../../programs/program-store";
 import { PhoneHeader } from "../../../shell/phone-header";
-import { placeholderProgram } from "../../../shell/placeholder-program";
 import { ProgramBar } from "../../../shell/program-bar";
 import { Screens, tabsOptions } from "../../../shell/screens";
 import { useView } from "../../../shell/use-view";
 import { views } from "../../../shell/views";
 
 export default function ProgramLayout() {
+    return (
+        <ProgramGate>
+            {([current]) => (current ? <ProgramViews program={current} /> : <NoPrograms />)}
+        </ProgramGate>
+    );
+}
+
+function ProgramViews({ program }: { program: Program }) {
     return (
         <Tabs asChild options={tabsOptions}>
             <View className="flex-1">
@@ -24,8 +34,8 @@ export default function ProgramLayout() {
                     className="flex-1"
                     over={
                         <>
-                            <ProgramBar />
-                            <PhoneHeader fileName={placeholderProgram.fileName}>
+                            <ProgramBar program={program} />
+                            <PhoneHeader program={program}>
                                 <ViewTabs />
                             </PhoneHeader>
                         </>

@@ -1,49 +1,59 @@
 import ChevronDown from "lucide-react-native/icons/chevron-down";
 import ChevronUp from "lucide-react-native/icons/chevron-up";
 import ChevronsUpDown from "lucide-react-native/icons/chevrons-up-down";
-import Download from "lucide-react-native/icons/download";
-import File from "lucide-react-native/icons/file";
+import FileText from "lucide-react-native/icons/file-text";
+import Share from "lucide-react-native/icons/share";
+import Trash2 from "lucide-react-native/icons/trash-2";
 import { View } from "react-native";
 import { Button, DropdownMenu, Frost, Icon, Text } from "@loadstone/ui";
-import { placeholderProgram } from "./placeholder-program";
+import { DeleteDialog } from "../programs/components/delete-dialog";
+import { ProgramSwitcher } from "../programs/components/program-switcher";
+import { SaveIndicator } from "../programs/components/save-indicator";
+import { ShareDialog } from "../programs/components/share-dialog";
+import type { Program } from "../programs/program-store";
+import { programTitle } from "../programs/program-text";
 import { useView } from "./use-view";
 import { views } from "./views";
 
-export function ProgramBar() {
+export function ProgramBar({ program }: { program: Program }) {
     return (
         <Frost className="absolute inset-x-0 top-0 hidden pt-safe shadow-xs md:flex">
             <View className="h-program-bar">
-                <View className="h-14 w-full max-w-[1280px] flex-row items-center justify-between px-6">
-                    <ProgramSwitcher />
-                    <Button variant="outline" icon={Download} disabled>
-                        Export .wkl
-                    </Button>
+                <View className="h-14 w-full max-w-[1280px] flex-row items-center justify-between gap-4 px-6">
+                    <ProgramSwitcher program={program} variant="outline">
+                        <Icon as={FileText} />
+                        <Text numberOfLines={1} className="max-w-96 shrink text-label">
+                            {programTitle(program.text)}
+                        </Text>
+                        <Icon as={ChevronsUpDown} className="text-muted-foreground" />
+                    </ProgramSwitcher>
+                    <View className="flex-row gap-2">
+                        <ShareDialog
+                            program={program}
+                            trigger={
+                                <Button collapsed variant="outline" icon={Share}>
+                                    Share
+                                </Button>
+                            }
+                        />
+                        <DeleteDialog
+                            program={program}
+                            trigger={
+                                <Button collapsed variant="outline" icon={Trash2}>
+                                    Delete
+                                </Button>
+                            }
+                        />
+                    </View>
                 </View>
                 <View className="flex-1 justify-center border-y border-border/80 bg-muted/75 dark:bg-background/75">
-                    <View className="w-full max-w-[1280px] flex-row px-6">
+                    <View className="w-full max-w-[1280px] flex-row items-center justify-between gap-4 px-6">
                         <ViewMenu />
+                        <SaveIndicator save={program.save} />
                     </View>
                 </View>
             </View>
         </Frost>
-    );
-}
-
-function ProgramSwitcher() {
-    const { fileName } = placeholderProgram;
-    return (
-        <DropdownMenu
-            aria-label={`Program: ${fileName}`}
-            items={[{ value: fileName, label: fileName, icon: File, code: true }]}
-            value={fileName}
-            trigger={() => (
-                <View className="flex-row items-center gap-2 px-1">
-                    <Icon as={File} className="text-muted-foreground" />
-                    <Text className="text-code-sm">{fileName}</Text>
-                    <Icon as={ChevronsUpDown} className="text-muted-foreground" />
-                </View>
-            )}
-        />
     );
 }
 
