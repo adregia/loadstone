@@ -28,3 +28,8 @@
   stop and ask the user.
 - Never change a hash that's already in `published` in `migrations.test.ts`; only add
   to the end.
+- Add a browser test in `apps/app/e2e` for each new feature that people use, and run
+  `pnpm test:browser` after changing a screen. Test what a person can see and do, not
+  how it's built.
+- Don't lower the coverage threshold, or leave another file out of it, without asking
+  the user.

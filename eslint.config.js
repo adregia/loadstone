@@ -27,6 +27,8 @@ export default defineConfig(
         "**/.expo/",
         "**/dist/",
         "**/expo-env.d.ts",
+        "**/playwright-report/",
+        "**/test-results/",
         "apps/app/android/",
         "apps/app/ios/",
     ]),

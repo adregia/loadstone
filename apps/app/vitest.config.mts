@@ -13,6 +13,23 @@ export default defineConfig({
                     : undefined,
         },
     ],
-    // Lets a test mock `react-native-svg`, which the icons import and Node can't load.
-    test: { server: { deps: { inline: [/lucide-react-native/] } } },
+    test: {
+        include: ["src/**/*.test.ts"],
+        // Lets a test mock `react-native-svg`, which the icons import and Node can't load.
+        server: { deps: { inline: [/lucide-react-native/] } },
+        coverage: {
+            enabled: true,
+            reporter: ["text"],
+            include: ["src/{exercises,language,programs,record,storage}/*.ts"],
+            exclude: [
+                "src/programs/device-program-store.ts",
+                "src/programs/files.ts",
+                "src/programs/use-action.ts",
+                "src/programs/use-now.ts",
+                "src/storage/device-database.ts",
+                "src/storage/node-connection.ts",
+            ],
+            thresholds: { lines: 100, functions: 100, branches: 90 },
+        },
+    },
 });

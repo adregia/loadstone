@@ -14,6 +14,7 @@
         "format:check": "prettier --check .",
         "fallow": "fallow --skip-analyses health --fail-on-findings",
         "test": "turbo run test",
+        "test:browser": "pnpm --filter @loadstone/app test:browser",
         "deps": "EXPO_OFFLINE=1 pnpm --filter @loadstone/app exec expo install --check",
         "check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm fallow && pnpm test && pnpm deps"
     },

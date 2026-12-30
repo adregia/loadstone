@@ -225,3 +225,17 @@ test("a program that can't be deleted stays", async () => {
     expect(texts()).toEqual(["start"]);
     expect(await storedTexts()).toEqual(["start"]);
 });
+
+test("without a program, there's nothing to edit", () => {
+    expect(() => {
+        store.edit("lost");
+    }).toThrow();
+    expect(programs()).toEqual([]);
+});
+
+test("a store that isn't open refuses a new program", async () => {
+    const closed = createProgramStore(() => openDatabase(connectTo(sqlite)));
+    await expect(closed.create("lost")).rejects.toThrow();
+    expect(closed.state()).toEqual({ status: "opening" });
+    expect(await storedTexts()).toEqual([]);
+});

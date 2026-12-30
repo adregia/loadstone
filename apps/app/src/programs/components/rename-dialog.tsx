@@ -34,11 +34,11 @@ function RenameForm({ text, close }: { text: string; close: () => void }) {
     const title = programTitle(text);
     const [name, setName] = useState(title);
     const empty = name.trim() === "";
-    function rename() {
+    async function rename() {
         if (empty) return;
         if (name.trim() !== title) {
             programStore.edit(withTitle(text, name));
-            void programStore.flush();
+            await programStore.flush();
         }
         close();
     }
@@ -50,13 +50,13 @@ function RenameForm({ text, close }: { text: string; close: () => void }) {
                 aria-label="Name"
                 value={name}
                 onChangeText={setName}
-                onSubmitEditing={rename}
+                onSubmitEditing={() => void rename()}
             />
             <View className="flex-row justify-end gap-2">
                 <Button variant="outline" onPress={close}>
                     Cancel
                 </Button>
-                <Button disabled={empty} onPress={rename}>
+                <Button disabled={empty} onPress={() => void rename()}>
                     Rename
                 </Button>
             </View>
