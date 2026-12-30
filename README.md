@@ -16,6 +16,7 @@
 <p align="center">
   <a href="#layout">Layout</a> ·
   <a href="#setup">Setup</a> ·
+  <a href="#database">Database</a> ·
   <a href="#checks">Checks</a> ·
   <a href="#license">License</a>
 </p>
@@ -32,19 +33,35 @@ written in the [Workload](https://github.com/adregia/workload) language. It will
 show, edit, run, and log them on iOS, Android, and the Web.
 
 > **Status: early.** So far, this repository holds the project setup, the theme, the
-> base components, and the app shell. The screens inside the shell are placeholders.
+> base components, the app shell, and a library that keeps programs on the device. The
+> screens that show, edit, and schedule a program are placeholders.
+>
+> The library works on the Web only for now. A browser lets one Loadstone tab at a time
+> open it.
 
 ## Contribution
 
 ### Layout
 
-| Path                 | Contents                                              |
-| -------------------- | ----------------------------------------------------- |
-| `apps/app`           | The Expo app; its screens are the routes in `src/app` |
-| `packages/workload`  | Parsing and resolving programs                        |
-| `packages/ui`        | The theme and the components shared by every screen   |
-| `packages/record`    | The record of completed workouts                      |
-| `packages/exercises` | The exercises and equipment for programs              |
+| Path          | Contents                                                      |
+| ------------- | ------------------------------------------------------------- |
+| `apps/app`    | The Expo app                                                  |
+| `packages/ui` | The theme, and components that know nothing of the app's data |
+
+Most code belongs in `apps/app/src`, which has a folder for each feature:
+
+| Folder     | Contents                                                              |
+| ---------- | --------------------------------------------------------------------- |
+| `app`      | Routes only; Expo Router turns each file into a screen                |
+| `shell`    | What surrounds every screen: the navigation, headers, and page layout |
+| `programs` | Programs: their tables, queries, state, and components                |
+| `storage`  | The database that every feature shares, and its migrations            |
+| `theme`    | The choice of light or dark                                           |
+
+A new feature gets its own folder, laid out like `programs`: components go in
+`components/`, tables in `schema.ts`, and tests beside the code they test. A component
+belongs in `packages/ui` only if it needs nothing from the app, such as a button or a
+dialog. Other code becomes a package only when something outside the app needs it.
 
 ### Setup
 
@@ -80,6 +97,42 @@ access to the project on Expo:
 npx eas-cli build --profile development --platform android
 npx eas-cli build --profile development-simulator --platform ios
 ```
+
+### Database
+
+Everything is stored in one SQLite database on the device. Each feature defines its own
+tables with [Drizzle](https://orm.drizzle.team), in `apps/app/src/<feature>/schema.ts`.
+Any file at that path is picked up automatically, so a new feature only has to add one.
+[docs/database.md](docs/database.md) has a diagram of the tables.
+
+Migrations bring the databases people already have up to date. They're generated from the
+schema files, and all features share one numbered sequence in
+`apps/app/src/storage/migrations`. To add or change a table:
+
+1. Edit the feature's `schema.ts`.
+2. From `apps/app`, generate the migration, with a name that describes the change:
+
+    ```sh
+    pnpm migration --name add-workout-logs
+    ```
+
+3. Read the new `.sql` file, and check that it keeps existing data.
+4. Run `pnpm test`. It fails and prints the new migration's hash; add that to the end of
+   `published` in `src/storage/migrations.test.ts`.
+5. Update the diagram in `docs/database.md`.
+6. Commit the schema, the test, the diagram, and everything generated in `migrations`
+   together.
+
+Once a migration has been merged, never edit, rename, or delete it: devices have already
+run it, and won't run it again. To correct one, change the schema and generate another.
+
+If you regenerate a migration before it's merged, run `pnpm web --clear` afterward, because
+Metro doesn't notice when only a `.sql` file changes. Also, clear the site's data in your
+browser, because its database has already run the old one.
+
+A `schema.ts` can import another feature's tables, for example to reference them in a
+foreign key. It can't import anything that needs Expo or React Native, because the
+migrations are generated in Node.js.
 
 ### Checks
 

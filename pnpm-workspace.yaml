@@ -4,6 +4,9 @@ packages:
 
 autoInstallPeers: false
 
+allowBuilds:
+    esbuild: false
+
 catalog:
     "@types/react": ~19.3.0
     lucide-react-native: ^1.96.0

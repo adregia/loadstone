@@ -1,0 +1,6 @@
+{
+    "dialect": "sqlite",
+    "driver": "expo",
+    "schema": "./src/*/schema.ts",
+    "out": "./src/storage/migrations"
+}

@@ -12,3 +12,19 @@
 - Use the `code` type styles only for Workload source and file names. Everything
   else, including numbers, uses DM Sans. The style guide's `caption` and `overline`
   labels are the one exception.
+- The app is in English only for now, but keep it easy to translate later. Write
+  whole sentences with placeholders instead of joining pieces, format dates, times,
+  numbers, and plurals through shared helpers, pass text into `packages/ui` from the
+  app, and leave room in layouts for longer text.
+- Put code in the folder of the feature it serves, in `apps/app/src/<feature>`. The
+  README's "Layout" section describes the folders. `src/app` holds only routes, and
+  `src/storage` holds nothing that belongs to a single feature.
+- Add a component to `packages/ui` only if it needs nothing from the app. Don't create
+  a package unless something outside the app needs the code; ask the user first.
+- Define tables in the feature's `schema.ts`, and generate migrations with
+  `pnpm migration --name <change>` from `apps/app`, as the README's "Database" section
+  describes. Don't write or edit files in `src/storage/migrations` by hand. If the
+  generated SQL would lose data, or `drizzle-kit` asks whether something was renamed,
+  stop and ask the user.
+- Never change a hash that's already in `published` in `migrations.test.ts`; only add
+  to the end.

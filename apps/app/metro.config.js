@@ -8,7 +8,11 @@ if (treeShaking && !["0", "false"].includes(treeShaking)) {
     );
 }
 
-module.exports = withNativeWind(getDefaultConfig(__dirname), {
+const config = getDefaultConfig(__dirname);
+// expo-sqlite's Web build loads SQLite from a `.wasm` file.
+config.resolver.assetExts.push("wasm");
+
+module.exports = withNativeWind(config, {
     input: require.resolve("@loadstone/ui/theme.css"),
     inlineRem: 16,
     disableTypeScriptGeneration: true,

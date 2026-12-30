@@ -1,6 +1,6 @@
 // Tailwind only watches what a config imports by relative path. A package import here would
 // leave a running dev server with the old preset.
-import preset from "../../packages/ui/src/tailwind-preset.ts";
+import preset from "../../packages/ui/src/theme/tailwind-preset.ts";
 
 export default {
     content: ["./src/**/*.tsx", "../../packages/ui/src/**/*.tsx"],

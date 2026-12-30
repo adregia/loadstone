@@ -10,11 +10,14 @@
         "android": "expo run:android",
         "ios": "expo run:ios",
         "web": "expo start --web",
+        "migration": "drizzle-kit generate",
+        "postmigration": "eslint --fix src/storage/migrations && prettier --write src/storage/migrations",
         "typecheck": "tsc",
         "test": "vitest run --passWithNoTests"
     },
     "dependencies": {
         "@loadstone/ui": "workspace:*",
+        "drizzle-orm": "^0.45.4",
         "expo": "~58.1.5",
         "expo-blur": "~58.0.7",
         "expo-constants": "~58.0.16",
@@ -38,8 +41,11 @@
         "react-native-worklets": "0.13.3"
     },
     "devDependencies": {
+        "@types/node": "^26.6.12",
         "@types/react": "catalog:",
+        "babel-plugin-inline-import": "^3.0.0",
         "babel-preset-expo": "~58.0.32",
+        "drizzle-kit": "^0.31.11",
         "tailwindcss": "catalog:",
         "typescript": "catalog:",
         "vite": "catalog:",
