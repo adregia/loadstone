@@ -16,6 +16,7 @@ interface TypeStyle {
 
 export const typeScale = {
     "brand-wordmark": { font: "brand", size: 24, lineHeight: 24, letterSpacing: -0.72 },
+    "brand-wordmark-sm": { font: "brand", size: 18, lineHeight: 18, letterSpacing: -0.54 },
     "display-lg": { font: "bold", size: 36, lineHeight: 44, letterSpacing: -0.5 },
     "headline-lg": { font: "bold", size: 28, lineHeight: 34, letterSpacing: -0.25 },
     "headline-md": { font: "semibold", size: 20, lineHeight: 28, letterSpacing: 0 },

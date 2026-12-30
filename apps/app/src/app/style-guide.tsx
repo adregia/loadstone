@@ -3,30 +3,35 @@ import CircleCheck from "lucide-react-native/icons/circle-check";
 import Download from "lucide-react-native/icons/download";
 import FileText from "lucide-react-native/icons/file-text";
 import Link2 from "lucide-react-native/icons/link-2";
-import Moon from "lucide-react-native/icons/moon";
 import Plus from "lucide-react-native/icons/plus";
 import RefreshCw from "lucide-react-native/icons/refresh-cw";
-import Sun from "lucide-react-native/icons/sun";
 import Users from "lucide-react-native/icons/users";
-import { useColorScheme } from "nativewind";
 import { type ReactNode, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
     Badge,
+    BottomBar,
+    BottomBarItem,
+    BrandMark,
     Button,
     Card,
     CardHeader,
+    DropdownMenu,
+    Frost,
+    FrostBackdrop,
     Icon,
+    IconButton,
     Input,
     SegmentedTabs,
+    Sidebar,
+    SidebarItem,
     Table,
     Text,
 } from "@loadstone/ui";
+import { ThemeButton, ThemeSidebarItem } from "../theme/theme-button";
 
 export default function StyleGuideScreen() {
-    const theme = useColorScheme();
-    const dark = theme.colorScheme === "dark";
     const insets = useSafeAreaInsets();
     return (
         <ScrollView
@@ -38,21 +43,14 @@ export default function StyleGuideScreen() {
                     <Text role="heading" aria-level={1} className="text-brand-wordmark">
                         Loadstone
                     </Text>
-                    <Button
-                        variant="outline"
-                        icon={dark ? Sun : Moon}
-                        onPress={() => {
-                            theme.toggleColorScheme();
-                        }}
-                    >
-                        {dark ? "Light mode" : "Dark mode"}
-                    </Button>
+                    <ThemeButton />
                 </View>
                 <Colors />
                 <Typography />
                 <Geometry />
                 <Specimens />
                 <States />
+                <Shell />
             </View>
         </ScrollView>
     );
@@ -126,6 +124,7 @@ function Colors() {
 
 const typeSamples = [
     ["brand-wordmark", "Loadstone", "text-brand-wordmark"],
+    ["brand-wordmark-sm", "Loadstone", "text-brand-wordmark-sm"],
     ["display-lg", "Four-Day Strength", "text-display-lg"],
     ["headline-lg", "Week 1: Accumulation", "text-headline-lg"],
     ["headline-md", "Type Hierarchy", "text-headline-md"],
@@ -354,6 +353,108 @@ function States() {
                     </View>
                 </View>
             </Card>
+        </Section>
+    );
+}
+
+const places = [
+    { value: "programs", label: "Programs", icon: FileText, description: "Written in Workload" },
+    { value: "schedule", label: "Schedule", icon: Calendar, description: "Planned workouts" },
+] as const;
+
+function Shell() {
+    const [collapsed, setCollapsed] = useState(false);
+    const [place, setPlace] = useState<(typeof places)[number]["value"]>("programs");
+    const { label: placeLabel } = places.find(({ value }) => value === place) ?? places[0];
+    const items = places.map(({ value, label, icon }) => ({
+        key: value,
+        label,
+        icon,
+        isFocused: value === place,
+        onPress: () => {
+            setPlace(value);
+        },
+    }));
+    return (
+        <Section label="07 · App shell" title="Navigation, Menus & Brand Mark">
+            <View className="gap-4 md:flex-row">
+                <Card className="gap-3 md:flex-1">
+                    <Caption>Sidebar</Caption>
+                    <View className="h-80 flex-row">
+                        <Sidebar
+                            aria-label="Sidebar specimen"
+                            collapsed={collapsed}
+                            onCollapsedChange={setCollapsed}
+                            footer={<ThemeSidebarItem collapsed={collapsed} />}
+                        >
+                            {items.map(({ key, ...item }) => (
+                                <SidebarItem key={key} collapsed={collapsed} {...item} />
+                            ))}
+                        </Sidebar>
+                    </View>
+                </Card>
+                <Card className="gap-5 md:flex-1">
+                    <View className="gap-2">
+                        <Caption>Bottom Bar</Caption>
+                        <BottomBar aria-label="Bottom bar specimen">
+                            {items.map(({ key, ...item }) => (
+                                <BottomBarItem key={key} {...item} />
+                            ))}
+                        </BottomBar>
+                    </View>
+                    <View className="gap-2">
+                        <Caption>Dropdown Menu</Caption>
+                        <View className="flex-row">
+                            <DropdownMenu
+                                aria-label={`Section: ${placeLabel}`}
+                                title="Section"
+                                items={places}
+                                value={place}
+                                onValueChange={setPlace}
+                                trigger={() => <Text className="text-label">Choose a section</Text>}
+                            />
+                        </View>
+                    </View>
+                    <View className="gap-2">
+                        <Caption>Brand Mark & Icon Buttons</Caption>
+                        <View className="flex-row items-center gap-3">
+                            <BrandMark />
+                            <BrandMark className="size-8" />
+                            <IconButton aria-label="Refresh" icon={RefreshCw} />
+                            <IconButton aria-label="Add" icon={Plus} size="sm" />
+                        </View>
+                    </View>
+                    <View className="gap-2">
+                        <Caption>Frosted Surface</Caption>
+                        <FrostBackdrop
+                            className="h-24 overflow-hidden rounded-lg"
+                            over={
+                                <Frost surface="popover" className="absolute inset-x-4 top-4 p-3">
+                                    <Text className="text-body-sm">
+                                        Bars, the sidebar, and menus blur what’s behind them.
+                                    </Text>
+                                </Frost>
+                            }
+                        >
+                            <View className="flex-1 flex-row">
+                                <View className="flex-1 bg-teal" />
+                                <View className="flex-1 bg-coral" />
+                                <View className="flex-1 bg-primary" />
+                            </View>
+                        </FrostBackdrop>
+                    </View>
+                    <View className="gap-2">
+                        <Caption>Segmented Tabs for Phones</Caption>
+                        <SegmentedTabs
+                            aria-label="Section"
+                            size="md"
+                            items={places}
+                            value={place}
+                            onValueChange={setPlace}
+                        />
+                    </View>
+                </Card>
+            </View>
         </Section>
     );
 }

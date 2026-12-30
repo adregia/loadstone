@@ -28,7 +28,7 @@ test("light and dark set the same variables", () => {
 
 test("every color and shadow class uses a variable that the theme sets", async () => {
     const colors = Object.keys(preset.theme.colors).map((name) => `bg-${name}`);
-    const declarations = await compile([...colors, "shadow-xs"]);
+    const declarations = await compile([...colors, "shadow-xs", "shadow-lg", "shadow-highlight"]);
     const used = declarations.flatMap(({ value }) =>
         [...value.matchAll(/var\((--(?!tw-)[\w-]+)/g)].map(([, name]) => name),
     );

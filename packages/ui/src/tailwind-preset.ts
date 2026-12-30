@@ -1,3 +1,4 @@
+import { safeArea } from "nativewind/dist/tailwind/safe-area.js";
 import nativewind from "nativewind/preset";
 import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
@@ -28,6 +29,8 @@ const colorNames = [
 ];
 
 const rem = (pixels: number) => `${String(pixels / 16)}rem`;
+
+const motion = { duration: "200ms", easing: "cubic-bezier(0.2, 0, 0, 1)" };
 
 const typography = plugin((api) => {
     for (const [name, { font, size, lineHeight, letterSpacing }] of Object.entries(typeScale)) {
@@ -68,7 +71,18 @@ export default {
         // On native a shadow sets variables, and NativeWind remounts a component that gains its
         // first one after mounting. In development it crashes while warning about that. Where a
         // shadow can come and go, start from `shadow-none`, which sets the same variables.
-        boxShadow: { none: "0 0 #0000", xs: "0 1px 2px var(--shadow)" },
+        boxShadow: {
+            none: "0 0 #0000",
+            xs: "0 1px 2px var(--shadow)",
+            lg: "0 10px 15px -3px var(--shadow-lg), 0 4px 6px -4px var(--shadow-lg)",
+            highlight: "inset 0 1px 0 var(--highlight)",
+        },
+        transitionDuration: { DEFAULT: motion.duration },
+        transitionTimingFunction: { DEFAULT: motion.easing },
+        keyframes: { "menu-in": { from: { opacity: "0", transform: "scale(0.96)" } } },
+        animation: { "menu-in": `menu-in ${motion.duration} ${motion.easing}` },
+        extend: { spacing: { "bottom-bar": "57px" } },
     },
-    plugins: [typography],
+    // NativeWind adds the safe area classes on native only. This adds them on the Web too.
+    plugins: [typography, safeArea],
 } satisfies Config;

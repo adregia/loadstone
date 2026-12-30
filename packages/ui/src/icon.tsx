@@ -24,7 +24,7 @@ export function Icon({ as, className }: IconProps) {
             as={as}
             aria-hidden
             strokeWidth={1.75}
-            className={cn("size-3.5 text-foreground", className)}
+            className={cn("size-3.5 shrink-0 text-foreground", className)}
         />
     );
 }
