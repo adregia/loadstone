@@ -4,7 +4,7 @@ import { generateSQLiteDrizzleJson, generateSQLiteMigration } from "drizzle-kit/
 import { expect, test } from "vitest";
 import generated from "./migrations/migrations";
 
-const published = ["899d595539a9c5f100f70e758df421d427257b6046ad31625535768153fa98e3"];
+const published = ["656b7ddf90d2b0fa2b1f5d458b3f3345ae083d1b24576215b3c7bb2bbd06061b"];
 
 const schemas = import.meta.glob<Record<string, unknown>>("../*/schema.ts", { eager: true });
 

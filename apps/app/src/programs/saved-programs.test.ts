@@ -24,6 +24,8 @@ afterEach(() => {
     sqlite.close();
 });
 
+const minutes = (count: number) => count * 60_000;
+
 async function texts() {
     return (await listPrograms(database)).map(({ text }) => text);
 }
@@ -38,7 +40,7 @@ const storedVersions = () =>
     stored("SELECT hash, CAST(text AS TEXT) AS text FROM versions ORDER BY text");
 
 const history = (id: string) =>
-    stored(`SELECT CAST(text AS TEXT) AS text, saved_at FROM saves JOIN versions USING (hash)
+    stored(`SELECT CAST(text AS TEXT) AS text, saved_at, reason FROM saves JOIN versions USING (hash)
         WHERE program_id = '${id}' ORDER BY position`);
 
 test("a version is identified by the SHA-256 of its text", async () => {
@@ -55,14 +57,14 @@ test("the hash is of the UTF-8 bytes", async () => {
     ]);
 });
 
-test("saving keeps the history, and the last text is current", async () => {
+test("saving keeps the history and its reasons, and the last text is current", async () => {
     const { id } = await createProgram(database, "one");
     vi.setSystemTime(2000);
     expect(await saveProgram(database, id, "two")).toBe(2000);
     expect(await listPrograms(database)).toEqual([{ id, text: "two", savedAt: 2000 }]);
     expect(history(id)).toEqual([
-        { text: "one", saved_at: 1000 },
-        { text: "two", saved_at: 2000 },
+        { text: "one", saved_at: 1000, reason: "created" },
+        { text: "two", saved_at: 2000, reason: "edit" },
     ]);
 });
 
@@ -70,13 +72,13 @@ test("going back to an earlier text is a save of its own, and shares the version
     const { id } = await createProgram(database, "one");
     vi.setSystemTime(2000);
     await saveProgram(database, id, "two");
-    vi.setSystemTime(3000);
+    vi.setSystemTime(minutes(20));
     await saveProgram(database, id, "one");
-    expect(await listPrograms(database)).toEqual([{ id, text: "one", savedAt: 3000 }]);
+    expect(await listPrograms(database)).toEqual([{ id, text: "one", savedAt: minutes(20) }]);
     expect(history(id)).toEqual([
-        { text: "one", saved_at: 1000 },
-        { text: "two", saved_at: 2000 },
-        { text: "one", saved_at: 3000 },
+        { text: "one", saved_at: 1000, reason: "created" },
+        { text: "two", saved_at: 2000, reason: "edit" },
+        { text: "one", saved_at: minutes(20), reason: "edit" },
     ]);
     expect(storedVersions()).toHaveLength(2);
 });
@@ -85,7 +87,7 @@ test("saving the current text again adds nothing", async () => {
     const { id } = await createProgram(database, "one");
     vi.setSystemTime(2000);
     expect(await saveProgram(database, id, "one")).toBe(1000);
-    expect(history(id)).toEqual([{ text: "one", saved_at: 1000 }]);
+    expect(history(id)).toEqual([{ text: "one", saved_at: 1000, reason: "created" }]);
 });
 
 test.each([
@@ -97,6 +99,82 @@ test.each([
     await saveProgram(database, id, "two");
     await saveProgram(database, id, "one");
     expect(await listPrograms(database)).toEqual([{ id, text: "one", savedAt: time }]);
+});
+
+async function editAt(id: string, edits: [minute: number, text: string][]) {
+    for (const [minute, text] of edits) {
+        vi.setSystemTime(minutes(minute));
+        await saveProgram(database, id, text);
+    }
+}
+
+const savedTexts = (id: string) => history(id).map(({ text }) => text);
+
+test("edits made close together become one save, and leave no unused versions", async () => {
+    const { id } = await createProgram(database, "start");
+    await editAt(id, [
+        [1, "a"],
+        [2, "ab"],
+        [3, "abc"],
+    ]);
+    expect(history(id)).toEqual([
+        { text: "start", saved_at: 1000, reason: "created" },
+        { text: "abc", saved_at: minutes(3), reason: "edit" },
+    ]);
+    expect(storedVersions()).toHaveLength(2);
+    expect(await listPrograms(database)).toEqual([{ id, text: "abc", savedAt: minutes(3) }]);
+});
+
+test("a long series of edits leaves a checkpoint about every ten minutes", async () => {
+    vi.setSystemTime(0);
+    const { id } = await createProgram(database, "start");
+    await editAt(
+        id,
+        Array.from({ length: 30 }, (_, index) => [index + 1, `minute ${String(index + 1)}`]),
+    );
+    expect(savedTexts(id)).toEqual(["start", "minute 9", "minute 18", "minute 27", "minute 30"]);
+});
+
+test("the text from before a series of edits is kept", async () => {
+    const { id } = await createProgram(database, "start");
+    await editAt(id, [
+        [1, "yesterday"],
+        [1440, "a"],
+        [1441, "ab"],
+        [1442, "abc"],
+    ]);
+    expect(savedTexts(id)).toEqual(["start", "yesterday", "a", "abc"]);
+});
+
+test("only an edit is replaced", async () => {
+    const { id } = await createProgram(database, "start");
+    await editAt(id, [[1, "not an edit"]]);
+    sqlite.exec("UPDATE saves SET reason = 'other' WHERE reason = 'edit'");
+    await editAt(id, [[2, "edit"]]);
+    expect(savedTexts(id)).toEqual(["start", "not an edit", "edit"]);
+});
+
+test("a merged edit keeps the text if another program has it", async () => {
+    const other = await createProgram(database, "shared");
+    const { id } = await createProgram(database, "start");
+    await editAt(id, [
+        [1, "shared"],
+        [2, "changed"],
+    ]);
+    expect(savedTexts(id)).toEqual(["start", "changed"]);
+    expect(savedTexts(other.id)).toEqual(["shared"]);
+});
+
+test("checkpoints continue after the clock is set back", async () => {
+    vi.setSystemTime(minutes(1000));
+    const { id } = await createProgram(database, "start");
+    await editAt(id, [
+        [1, "a"],
+        [2, "b"],
+        [3, "c"],
+        [12, "d"],
+    ]);
+    expect(savedTexts(id)).toEqual(["start", "a", "c", "d"]);
 });
 
 test("programs with the same text share its version, and change separately", async () => {

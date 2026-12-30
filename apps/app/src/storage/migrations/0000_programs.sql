@@ -9,6 +9,7 @@ CREATE TABLE `saves` (
 	`program_id` text NOT NULL,
 	`hash` text NOT NULL,
 	`saved_at` integer NOT NULL,
+	`reason` text NOT NULL,
 	FOREIGN KEY (`program_id`) REFERENCES `programs`(`id`) ON UPDATE no action ON DELETE no action,
 	FOREIGN KEY (`hash`) REFERENCES `versions`(`hash`) ON UPDATE no action ON DELETE no action
 );

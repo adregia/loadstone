@@ -103,6 +103,7 @@ npx eas-cli build --profile development-simulator --platform ios
 Everything is stored in one SQLite database on the device. Each feature defines its own
 tables with [Drizzle](https://orm.drizzle.team), in `apps/app/src/<feature>/schema.ts`.
 Any file at that path is picked up automatically, so a new feature only has to add one.
+[docs/database.md](docs/database.md) has a diagram of the tables.
 
 Migrations bring the databases people already have up to date. They're generated from the
 schema files, and all features share one numbered sequence in
@@ -118,10 +119,16 @@ schema files, and all features share one numbered sequence in
 3. Read the new `.sql` file, and check that it keeps existing data.
 4. Run `pnpm test`. It fails and prints the new migration's hash; add that to the end of
    `published` in `src/storage/migrations.test.ts`.
-5. Commit the schema, the test, and everything generated in `migrations` together.
+5. Update the diagram in `docs/database.md`.
+6. Commit the schema, the test, the diagram, and everything generated in `migrations`
+   together.
 
 Once a migration has been merged, never edit, rename, or delete it: devices have already
 run it, and won't run it again. To correct one, change the schema and generate another.
+
+If you regenerate a migration before it's merged, run `pnpm web --clear` afterward, because
+Metro doesn't notice when only a `.sql` file changes. Also, clear the site's data in your
+browser, because its database has already run the old one.
 
 A `schema.ts` can import another feature's tables, for example to reference them in a
 foreign key. It can't import anything that needs Expo or React Native, because the

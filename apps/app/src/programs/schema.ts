@@ -43,9 +43,12 @@ export const saves = sqliteTable(
             .notNull()
             .references(() => versions.hash),
         savedAt: integer("saved_at").notNull(),
+        reason: text({ enum: ["created", "edit"] }).notNull(),
     },
     (table) => [index("saves_by_program").on(table.programId)],
 );
+
+export type SaveReason = typeof saves.$inferSelect.reason;
 
 /** Selects `versions.text`. The column itself would arrive as a BLOB. */
 export const versionText: SQL<string> = sql`hex(${versions.text})`.mapWith(versions.text);
