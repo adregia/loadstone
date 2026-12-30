@@ -9,6 +9,7 @@ allowBuilds:
 
 catalog:
     "@types/react": ~19.3.0
+    "@vitest/coverage-v8": ^5.1.2
     lucide-react-native: ^1.96.0
     nativewind: ^4.2.7
     react: 19.3.0

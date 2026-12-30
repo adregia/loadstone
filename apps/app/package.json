@@ -13,7 +13,8 @@
         "migration": "drizzle-kit generate",
         "postmigration": "eslint --fix src/storage/migrations && prettier --write src/storage/migrations",
         "typecheck": "tsc",
-        "test": "vitest run --passWithNoTests"
+        "test": "vitest run",
+        "test:browser": "playwright test"
     },
     "dependencies": {
         "@loadstone/ui": "workspace:*",
@@ -41,8 +42,10 @@
         "react-native-worklets": "0.13.3"
     },
     "devDependencies": {
+        "@playwright/test": "^1.66.1",
         "@types/node": "^26.6.12",
         "@types/react": "catalog:",
+        "@vitest/coverage-v8": "catalog:",
         "babel-plugin-inline-import": "^3.0.0",
         "babel-preset-expo": "~58.0.32",
         "drizzle-kit": "^0.31.11",

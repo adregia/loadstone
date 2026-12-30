@@ -136,7 +136,7 @@ migrations are generated in Node.js.
 
 ### Checks
 
-`pnpm check` runs the same checks as CI:
+`pnpm check` runs these checks, and so does CI:
 
 | Command             | Checks                                                                        |
 | ------------------- | ----------------------------------------------------------------------------- |
@@ -144,8 +144,24 @@ migrations are generated in Node.js.
 | `pnpm typecheck`    | Types in every workspace                                                      |
 | `pnpm lint`         | ESLint with strict rules for types, React, Tailwind classes, and import order |
 | `pnpm fallow`       | Unused code and dependencies, duplication, and import cycles                  |
-| `pnpm test`         | Vitest in every workspace                                                     |
+| `pnpm test`         | Vitest in every workspace, and the coverage of the app's logic                |
 | `pnpm deps`         | App dependencies against the versions the Expo SDK supports                   |
+
+The coverage threshold applies to the app's logic, which is the plain `.ts` files directly in
+`programs`, `storage`, and similar folders. All of its lines and functions have to be covered,
+and 90% of its branches. Files that only wrap the browser, the device, or React, or that only
+help other tests, are left out by name in `apps/app/vitest.config.mts`.
+
+Components and routes have browser tests instead, in `apps/app/e2e`. CI runs them too, at a
+desktop and a phone size, with Playwright. To run them yourself:
+
+```sh
+pnpm --filter @loadstone/app exec playwright install chromium  # once
+pnpm test:browser
+```
+
+This builds the Web app first, so it takes longer than `pnpm check`. When a test fails, it
+prints a command that opens a recording of what happened.
 
 ## License
 

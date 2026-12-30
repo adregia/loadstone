@@ -4,5 +4,5 @@
         "lib": ["DOM", "ESNext"],
         "types": ["expo/types", "nativewind/types"]
     },
-    "include": ["src"]
+    "include": ["src", "e2e"]
 }
