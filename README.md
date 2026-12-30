@@ -31,8 +31,8 @@
 written in the [Workload](https://github.com/adregia/workload) language. It will parse,
 show, edit, run, and log them on iOS, Android, and the Web.
 
-> **Status: early.** So far, this repository holds the project setup, the theme, and the
-> base components.
+> **Status: early.** So far, this repository holds the project setup, the theme, the
+> base components, and the app shell. The screens inside the shell are placeholders.
 
 ## Contribution
 
@@ -66,6 +66,9 @@ pnpm android  # builds and installs the app; needs the Android SDK
 pnpm ios      # builds and installs the app; needs macOS and Xcode
 pnpm start    # serves a development build that's already installed
 ```
+
+A development build contains the app's native modules, so build it again after an update
+that adds or changes one.
 
 The `/style-guide` route currently reflects the theme and every component in light and dark.
 

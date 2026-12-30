@@ -7,7 +7,6 @@
     "type": "module",
     "exports": {
         ".": "./src/index.ts",
-        "./tailwind-preset": "./src/tailwind-preset.ts",
         "./theme.css": "./src/theme.css"
     },
     "scripts": {
@@ -17,12 +16,15 @@
     "dependencies": {
         "@expo-google-fonts/dm-sans": "^0.4.2",
         "@expo-google-fonts/space-grotesk": "^0.4.1",
+        "@rn-primitives/dropdown-menu": "^1.5.2",
+        "@rn-primitives/portal": "^1.5.3",
         "@rn-primitives/tabs": "^1.5.2",
         "lucide-react-native": "catalog:",
         "tailwind-merge": "^2.6.2",
         "tailwindcss": "catalog:"
     },
     "peerDependencies": {
+        "expo-blur": "*",
         "nativewind": "*",
         "react": "*",
         "react-dom": "*",
@@ -32,6 +34,7 @@
     "devDependencies": {
         "@types/node": "^26.6.12",
         "@types/react": "catalog:",
+        "expo-blur": "~58.0.7",
         "nativewind": "catalog:",
         "postcss": "^8.5.6",
         "react": "catalog:",

@@ -4,10 +4,7 @@ import { Pressable } from "react-native";
 import { cn } from "./cn";
 import { Icon } from "./icon";
 import { Text } from "./text";
-
-const height = 32;
-const minTouchHeight = 48;
-const touchPadding = (minTouchHeight - height) / 2;
+import { verticalHitSlop } from "./touch";
 
 const variants = {
     primary: {
@@ -39,9 +36,9 @@ export function Button({ children, icon, variant = "primary", ...props }: Button
     return (
         <Pressable
             role="button"
-            hitSlop={{ bottom: touchPadding, top: touchPadding }}
+            hitSlop={verticalHitSlop(32)}
             className={cn(
-                "min-h-8 flex-row items-center justify-center gap-1.5 rounded-md py-1 shadow-none",
+                "min-h-8 flex-row items-center justify-center gap-1.5 rounded-md py-1 shadow-none transition-colors",
                 "web:outline-offset-2 web:outline-ring web:focus-visible:outline web:focus-visible:outline-2",
                 container,
                 props.disabled && "opacity-50 web:pointer-events-none",
