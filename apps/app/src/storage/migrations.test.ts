@@ -4,7 +4,10 @@ import { generateSQLiteDrizzleJson, generateSQLiteMigration } from "drizzle-kit/
 import { expect, test } from "vitest";
 import generated from "./migrations/migrations";
 
-const published = ["656b7ddf90d2b0fa2b1f5d458b3f3345ae083d1b24576215b3c7bb2bbd06061b"];
+const published = [
+    "656b7ddf90d2b0fa2b1f5d458b3f3345ae083d1b24576215b3c7bb2bbd06061b",
+    "686181a0e8572daa4fcf8cfe6cf1e2182372a379e7b0f500c3973a85e3d4f83c",
+];
 
 const schemas = import.meta.glob<Record<string, unknown>>("../*/schema.ts", { eager: true });
 

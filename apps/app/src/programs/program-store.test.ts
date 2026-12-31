@@ -186,6 +186,20 @@ test("opening twice connects once", async () => {
     expect(connect).toHaveBeenCalledOnce();
 });
 
+test("opening again while it opens waits for the outcome", async () => {
+    const inUse = new Error("in use");
+    const connect = vi.fn(() => openDatabase(connectTo(sqlite)));
+    connect.mockRejectedValueOnce(inUse);
+    const second = createProgramStore(connect);
+    void second.open();
+    await second.open();
+    expect(second.state()).toEqual({ status: "failed", error: inUse });
+
+    void second.open();
+    await second.open();
+    expect(second.state().status).toBe("ready");
+});
+
 test("listeners hear about changes until they unsubscribe", async () => {
     const listener = vi.fn();
     const unsubscribe = store.subscribe(listener);
