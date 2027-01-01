@@ -9,6 +9,12 @@ const kilobytes = new Intl.NumberFormat(locale, {
     maximumFractionDigits: 1,
 });
 
+const collator = new Intl.Collator(locale);
+
+export function compareText(a: string, b: string): number {
+    return collator.compare(a, b);
+}
+
 /** Such as "5 minutes ago". */
 export function formatTimeAgo(count: number, unit: "minute" | "hour"): string {
     return relativeTime.format(-count, unit);

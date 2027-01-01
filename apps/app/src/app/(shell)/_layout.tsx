@@ -2,6 +2,7 @@ import { TabList, Tabs, TabTrigger } from "expo-router/ui";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { BottomBar, BottomBarItem, FrostBackdrop, Sidebar, SidebarItem } from "@loadstone/ui";
+import { startExerciseStore } from "../../exercises/device-exercise-store";
 import { startProgramStore } from "../../programs/device-program-store";
 import { Screens, tabsOptions } from "../../shell/screens";
 import { sections } from "../../shell/sections";
@@ -10,6 +11,7 @@ import { ThemeSidebarItem } from "../../theme/theme-button";
 export default function ShellLayout() {
     const [collapsed, setCollapsed] = useState(true);
     useEffect(startProgramStore, []);
+    useEffect(startExerciseStore, []);
     return (
         <Tabs asChild options={tabsOptions}>
             <View className="flex-1 bg-card px-safe md:flex-row">

@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from "react";
 import { AppState } from "react-native";
-import { openDeviceDatabase } from "../storage/device-database";
+import { sharedDeviceDatabase } from "../storage/device-database";
 import { createProgramStore, type ProgramStoreState } from "./program-store";
 
-export const programStore = createProgramStore(openDeviceDatabase);
+export const programStore = createProgramStore(sharedDeviceDatabase);
 
 export function startProgramStore() {
     void programStore.open();

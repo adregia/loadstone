@@ -1,4 +1,5 @@
 import type { Database } from "../storage/database";
+import { createOpening, type OpeningState } from "../storage/opening";
 import {
     createProgram,
     deleteProgram,
@@ -17,10 +18,7 @@ export interface Program {
     readonly save: SaveStatus;
 }
 
-export type ProgramStoreState =
-    | { status: "opening" }
-    | { status: "failed"; error: unknown }
-    | { status: "ready"; programs: Programs };
+export type ProgramStoreState = OpeningState | { status: "ready"; programs: Programs };
 
 export type Programs = readonly Program[];
 
@@ -30,9 +28,9 @@ const autosaveDelay = 1000;
 
 export function createProgramStore(connect: () => Promise<Database>) {
     let state: ProgramStoreState = { status: "opening" };
-    let opened: Promise<Database> | undefined;
     let autosave: ReturnType<typeof setTimeout> | undefined;
     const listeners = new Set<() => void>();
+    const { open, database } = createOpening(load, setState);
 
     function setState(next: ProgramStoreState) {
         state = next;
@@ -51,24 +49,6 @@ export function createProgramStore(connect: () => Promise<Database>) {
         const database = await connect();
         setPrograms((await listPrograms(database)).map(fromSaved));
         return database;
-    }
-
-    async function open(): Promise<void> {
-        if (opened) return;
-        setState({ status: "opening" });
-        opened = load();
-        try {
-            await opened;
-        } catch (error) {
-            opened = undefined;
-            console.warn("The program store didn't open.", error);
-            setState({ status: "failed", error });
-        }
-    }
-
-    async function database(): Promise<Database> {
-        if (!opened) throw new Error("The program store isn't open.");
-        return opened;
     }
 
     function edit(text: string) {

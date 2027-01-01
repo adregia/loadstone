@@ -8,6 +8,13 @@
             "when": 1798667123095,
             "tag": "0000_programs",
             "breakpoints": true
+        },
+        {
+            "idx": 1,
+            "version": "6",
+            "when": 1798735616546,
+            "tag": "0001_exercises",
+            "breakpoints": true
         }
     ]
 }

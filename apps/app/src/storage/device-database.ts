@@ -1,7 +1,17 @@
 import { openDatabaseAsync } from "expo-sqlite";
 import { type Database, openDatabase } from "./database";
 
-export async function openDeviceDatabase(): Promise<Database> {
+let opened: Promise<Database> | undefined;
+
+export function sharedDeviceDatabase(): Promise<Database> {
+    opened ??= connect().catch((error: unknown) => {
+        opened = undefined;
+        throw error;
+    });
+    return opened;
+}
+
+async function connect(): Promise<Database> {
     const connection = await openDatabaseAsync("loadstone.db");
     // On the Web, only the asynchronous API works without cross-origin isolation headers.
     const opening = openDatabase(async (query, params) => {
