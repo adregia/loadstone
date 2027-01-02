@@ -13,6 +13,5 @@ test("the brand mark draws the icon in `docs/images`", () => {
     const icon = read("../../../../docs/images/loadstone-icon.svg");
     const mark = read("./brand-mark.tsx");
     expect(values(mark, "d")).toEqual(values(icon, "d"));
-    expect(values(mark, "stopColor")).toEqual(values(icon, "stop-color"));
-    expect(values(mark, "offset")).toEqual(values(icon, "offset"));
+    expect(values(mark, "fill")).toEqual(values(icon, "fill"));
 });
