@@ -1,6 +1,8 @@
 import { expect, test } from "vitest";
+import { loadLanguage } from "../language/language";
 import { builtInExercises } from "./built-in-exercises";
 import { equipmentNames, muscles, toNameKey } from "./exercise";
+import { exerciseList } from "./exercise-list";
 
 const released = [
     "Squat, barbell",
@@ -195,7 +197,20 @@ test("a released built-in keeps its name and default equipment, because programs
     ).toEqual([]);
 });
 
-test("a program can write the name of every built-in", () => {
-    const unwritable = /[/{}()#[\]|!,:]|^\s|\s$/;
-    expect(builtInExercises.filter(({ name }) => unwritable.test(name))).toEqual([]);
+test("a program can write the name of every built-in, and gets its default equipment", async () => {
+    const { resolve } = await loadLanguage();
+    const lines = builtInExercises.map(({ name }) => `${name} / 1x1`);
+    const { resolved, errors } = resolve(
+        ["# Week", "## Day", ...lines].join("\n"),
+        exerciseList(builtInExercises),
+    );
+    expect(errors).toEqual([]);
+    // `Press: Squat` would be a labeled `Squat`, and `#Squat` a heading, both without an error.
+    expect(resolved?.weeks[0]?.days[0]?.exercises.map(({ exercise }) => exercise)).toEqual(
+        builtInExercises.map(({ name, defaultEquipment }) => ({
+            label: null,
+            names: [toNameKey(name)],
+            equipment: [defaultEquipment],
+        })),
+    );
 });

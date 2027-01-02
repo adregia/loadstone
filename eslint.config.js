@@ -65,6 +65,23 @@ export default defineConfig(
         },
     },
     {
+        files: ["apps/app/**/*.{ts,tsx}"],
+        ignores: ["apps/app/src/language/**"],
+        rules: {
+            "no-restricted-imports": [
+                "error",
+                {
+                    patterns: [
+                        {
+                            group: ["workload-uniffi"],
+                            message: "Use `src/language`, which loads it first.",
+                        },
+                    ],
+                },
+            ],
+        },
+    },
+    {
         files: ["**/*.tsx"],
         extends: [tailwind.configs["correctness-error"]],
         plugins: { loadstone: { rules: { "no-static-style": noStaticStyle } } },
