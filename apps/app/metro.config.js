@@ -9,7 +9,7 @@ if (treeShaking && !["0", "false"].includes(treeShaking)) {
 }
 
 const config = getDefaultConfig(__dirname);
-// expo-sqlite's Web build loads SQLite from a `.wasm` file.
+// On the Web, expo-sqlite and Workload each load a `.wasm` file.
 config.resolver.assetExts.push("wasm");
 
 module.exports = withNativeWind(config, {

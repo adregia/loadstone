@@ -33,12 +33,12 @@ written in the [Workload](https://github.com/adregia/workload) language. It will
 show, edit, run, and log them on iOS, Android, and the Web.
 
 > **Status: early.** So far, this repository holds the project setup, the theme, the
-> base components, the app shell, a library that keeps programs on the device, and a list
-> of exercises that don't have a screen yet. The screens that show, edit, and schedule a
-> program are placeholders.
+> base components, the app shell, a library that keeps programs on the device, a list of
+> exercises, and the layer that loads and calls Workload. No screen uses the last two yet,
+> and the screens that show, edit, and schedule a program are placeholders.
 >
-> The library works on the Web only for now. A browser lets one Loadstone tab at a time
-> open it.
+> The library and the Workload layer work on the Web only for now. A browser lets one
+> Loadstone tab at a time open the library.
 
 ## Contribution
 
@@ -57,6 +57,7 @@ Most code belongs in `apps/app/src`, which has a folder for each feature:
 | `shell`     | What surrounds every screen: the navigation, headers, and page layout |
 | `programs`  | Programs: their tables, queries, state, and components                |
 | `exercises` | The built-in and custom exercises, and searching them                 |
+| `language`  | Loading Workload, calling its functions, and finding editor offsets   |
 | `storage`   | The database that every feature shares, and its migrations            |
 | `theme`     | The choice of light or dark                                           |
 
@@ -64,6 +65,9 @@ A new feature gets its own folder, laid out like `programs`: components go in
 `components/`, tables in `schema.ts`, and tests beside the code they test. A component
 belongs in `packages/ui` only if it needs nothing from the app, such as a button or a
 dialog. Other code becomes a package only when something outside the app needs it.
+
+A lint rule guarantees that Workload bindings are accessed through `language` rather than `workload-uniffi` directly. To change the version of the package, run `pnpm add` from `apps/app` with the URL of that release's tarball. The iOS and Android builds leave
+the bindings out for now, through `expo.autolinking.exclude` in `apps/app/package.json`.
 
 ### Setup
 

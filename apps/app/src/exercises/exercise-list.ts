@@ -1,11 +1,7 @@
-import { equipmentNames, type Exercise } from "./exercise";
+import type { ExerciseList } from "../language/language";
+import { equipmentNames, type ExerciseDefinition } from "./exercise";
 
-interface WorkloadExerciseList {
-    exercises: readonly (string | { name: string; equipment: string | null })[];
-    equipment?: readonly string[];
-}
-
-export function exerciseList(exercises: readonly Exercise[]): WorkloadExerciseList {
+export function exerciseList(exercises: readonly ExerciseDefinition[]): ExerciseList {
     return {
         exercises: exercises.map(({ name, defaultEquipment }) => ({
             name,
